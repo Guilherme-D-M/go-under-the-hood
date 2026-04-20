@@ -1,0 +1,17 @@
+# Artefatos locais que não interessam ao devcontainer
+.git
+.vscode
+.idea
+*.prof
+*.out
+*.test
+trace.out
+cpu.prof
+mem.prof
+
+# Saídas de editor/OS
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo

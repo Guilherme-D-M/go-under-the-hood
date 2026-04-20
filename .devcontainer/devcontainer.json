@@ -1,0 +1,93 @@
+{
+  "name": "go-under-the-hood (Linux Go 1.24)",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+
+  // -----------------------------------------------------------------
+  // Capabilities necessárias para os experimentos de baixo nível
+  // -----------------------------------------------------------------
+  //
+  // - SYS_PTRACE: Delve precisa para attach/inspect de processos.
+  // - seccomp=unconfined: libera syscalls que o perfil default do Docker
+  //   bloqueia (útil para strace, perf, e alguns GODEBUG que escrevem
+  //   em /proc/self).
+  // - cap-add SYS_ADMIN: necessário para perf_event_open quando
+  //   kernel.perf_event_paranoid > 1. Se não quiser, remova e o `perf`
+  //   pode falhar — mas o resto funciona sem.
+  "runArgs": [
+    "--cap-add=SYS_PTRACE",
+    "--cap-add=SYS_ADMIN",
+    "--security-opt", "seccomp=unconfined"
+  ],
+
+  // Facilita uso de hugepages / transparent huge pages em experimentos do módulo 04.
+  "mounts": [],
+
+  // -----------------------------------------------------------------
+  // Extensões instaladas automaticamente no VS Code conectado ao container
+  // -----------------------------------------------------------------
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        // Core Go
+        "golang.go",
+
+        // Produtividade / análise
+        "premparihar.gotestexplorer",
+        "jinliming2.vscode-go-template",
+
+        // Editor ergonomia
+        "eamodio.gitlens",
+        "streetsidesoftware.code-spell-checker",
+        "streetsidesoftware.code-spell-checker-portuguese-brazilian",
+
+        // Markdown dos READMEs
+        "yzhang.markdown-all-in-one",
+        "bierner.markdown-mermaid"
+      ],
+      "settings": {
+        "go.useLanguageServer": true,
+        "go.toolsManagement.autoUpdate": true,
+        "go.testFlags": ["-v", "-race"],
+        "go.buildFlags": [],
+        "go.lintTool": "staticcheck",
+        "go.lintOnSave": "package",
+        "go.formatTool": "gofmt",
+        "go.coverOnSave": false,
+        "go.testTimeout": "120s",
+        "go.showWelcome": false,
+
+        "editor.formatOnSave": true,
+        "editor.rulers": [100],
+        "files.eol": "\n",
+        "terminal.integrated.defaultProfile.linux": "bash",
+
+        "[go]": {
+          "editor.insertSpaces": false,
+          "editor.tabSize": 4
+        },
+        "[markdown]": {
+          "editor.wordWrap": "on",
+          "editor.rulers": []
+        }
+      }
+    }
+  },
+
+  // -----------------------------------------------------------------
+  // Lifecycle hooks
+  // -----------------------------------------------------------------
+  //
+  // - onCreateCommand roda uma vez na primeira criação do container.
+  // - postCreateCommand roda depois, cada vez que o container é (re)criado.
+  "postCreateCommand": "go mod download && go build ./... && echo 'devcontainer pronto. Rode: make bench-all'",
+
+  // Conecta como `vscode` (usuário não-root do devcontainer base).
+  // Root está disponível via `sudo` se precisar instalar algo.
+  "remoteUser": "vscode",
+
+  // Mantém o workspace em /workspaces/go-under-the-hood (padrão).
+  "workspaceFolder": "/workspaces/go-under-the-hood"
+}

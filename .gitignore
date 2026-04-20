@@ -1,0 +1,49 @@
+# Binários compilados
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+bin/
+
+# Profiling e tracing
+*.prof
+*.out
+*.pprof
+trace.out
+cpu.prof
+mem.prof
+heap.prof
+block.prof
+mutex.prof
+goroutine.prof
+
+# Cobertura
+*.cover
+coverage.txt
+coverage.html
+
+# Workspace / IDE
+.vscode/*
+!.vscode/settings.json.example
+.idea/
+*.swp
+*.swo
+*~
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Go
+vendor/
+go.work
+go.work.sum
+
+# Delve
+debug_bin
+__debug_bin
+
+# Devcontainer build artifacts locais
+.devcontainer/*.local
